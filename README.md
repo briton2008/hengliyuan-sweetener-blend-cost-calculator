@@ -1,33 +1,46 @@
-# Hengliyuan Sweetener Blend Cost Calculator
+# Hengliyuan Sweetener Blend Cost Calculator (v2.0)
 
 [![CI](https://github.com/briton2008/hengliyuan-sweetener-blend-cost-calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/briton2008/hengliyuan-sweetener-blend-cost-calculator/actions/workflows/ci.yml) [![Pages](https://github.com/briton2008/hengliyuan-sweetener-blend-cost-calculator/actions/workflows/pages.yml/badge.svg)](https://github.com/briton2008/hengliyuan-sweetener-blend-cost-calculator/actions/workflows/pages.yml) [![Release](https://img.shields.io/github/v/release/briton2008/hengliyuan-sweetener-blend-cost-calculator)](https://github.com/briton2008/hengliyuan-sweetener-blend-cost-calculator/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**[Company website](https://heng-li-yuan.com/en/) · [GitHub Pages demo](https://briton2008.github.io/hengliyuan-sweetener-blend-cost-calculator/) · [Official company tool](https://heng-li-yuan.com/tools/sweetener-blend-cost-calculator/) · [中文](README.zh-CN.md)**
+**[Official Live Tool](https://heng-li-yuan.com/tools/sweetener-blend-cost-calculator/) · [GitHub Pages Demo](https://briton2008.github.io/hengliyuan-sweetener-blend-cost-calculator/) · [All 7 Free Tools Hub](https://heng-li-yuan.com/tools/) · [中文说明](README.zh-CN.md)**
 
-[![Hengliyuan Sweetener Blend Cost Calculator](assets/team-cover-en.png)](https://heng-li-yuan.com/)
+![Hengliyuan Sweetener Blend Cost Calculator Cover](assets/team-cover-en.png)
 
-Click the illustrated cover to visit the company website.
+Estimate sweetener blend cost per kg, batch totals with process loss and 25 kg cartons, multi-currency USD/EUR/GBP comparison, A/B formula pin compare, and target sweetness solver — 100% client-side. Runs 100% in your browser with offline PWA support, EN/中文 language toggle, JSON/CSV local project persistence, cross-tool handoffs, and printable A4 company worksheets. No login or automatic formula submission.
 
-Estimate blend cost, loss, bulk cartons, editable USD comparison and reference sweetness without uploading a formula. An independent English-language browser project. No login or automatic submissions.
+## Live Previews (v2.0)
 
-## Live Tool & Technical References
+| Workspace Input & Presets | Calculated Output & Analytics |
+| --- | --- |
+| ![Workspace view](assets/screenshot-workspace.png) | ![Output view](assets/screenshot-output.png) |
 
-- [Official Live Tool](https://heng-li-yuan.com/tools/sweetener-blend-cost-calculator/)
-- [All Free Tools Hub](https://heng-li-yuan.com/tools/)
-- [Company Website](https://heng-li-yuan.com/en/)
-- [Author ORCID](https://orcid.org/0009-0001-5898-1468)
-- [Zenodo Whitepaper DOI](https://doi.org/10.5281/zenodo.24450130)
-- [Figshare Freezing-Point Model DOI](https://doi.org/10.6084/m9.figshare.35102362.v1)
+## What's New in v2.0
 
-## What it does
+- Editable ingredient matrix with dated 2026-10-24 CNY EXW references, Inulin & Resistant Dextrin carriers, and custom rows.
+- Target-sweetness solver (high-potency + carrier balance), A/B formula comparison, tiered batch quotes (100/500/1000/5000 kg), and stacked cost breakdown.
+- JSON/CSV save & reload, downstream handoff to Sugar Reduction Replacement & US Nutrition Label, plus A4 company PDF worksheet.
+- **Unified Suite Bar & Standalone Shell**: Instant 7-tool workflow navigation, EN / 中文 toggle in the header, JSON/CSV project save & restore, mobile floating sticky summary bar, and offline PWA caching.
 
-- Editable ingredient rows, dated CNY EXW reference prices, proportional loss and process choice.
-- Round-up 25 kg bulk cartons, CNY/USD comparison and a customer-editable exchange rate.
-- Customer-selected sweetness values within published ranges, custom ingredients and a copyable estimate.
+## Technical References
 
-## Run locally
+- [Guilin Hengliyuan Biotech Co., Ltd.](https://heng-li-yuan.com/en/)
+- [All 7 Free Engineering Tools](https://heng-li-yuan.com/tools/)
+- [Author ORCID](https://orcid.org/0009-0001-5898-1468) · [Zenodo Whitepaper DOI](https://doi.org/10.5281/zenodo.24450130) · [Figshare Model DOI](https://doi.org/10.6084/m9.figshare.35102362.v1)
 
-Node.js 22.12+ and npm:
+## Hengliyuan 7-Tool Open-Source Suite
+
+| Repository | Demo | Focus |
+| --- | --- | --- |
+| [Hengliyuan Sugar Replacement Calculator](https://github.com/briton2008/hengliyuan-sugar-replacement-calculator) | [Live App](https://briton2008.github.io/hengliyuan-sugar-replacement-calculator/) | Sucrose reduction & carrier balance |
+| [Hengliyuan US Nutrition Label Calculator](https://github.com/briton2008/hengliyuan-us-nutrition-label-calculator) | [Live App](https://briton2008.github.io/hengliyuan-us-nutrition-label-calculator/) | 21 CFR 101.9 Nutrition Facts & claims |
+| [Hengliyuan Sample Comparison](https://github.com/briton2008/hengliyuan-sample-comparison) | [Live App](https://briton2008.github.io/hengliyuan-sample-comparison/) | Blinded tasting & radar scoring |
+| [Hengliyuan OEM Configurator](https://github.com/briton2008/hengliyuan-oem-configurator) | [Live App](https://briton2008.github.io/hengliyuan-oem-configurator/) | Private-label pack & MOQ planner |
+| [Hengliyuan Carton Packing Planner](https://github.com/briton2008/hengliyuan-carton-packing-planner) | [Live App](https://briton2008.github.io/hengliyuan-carton-packing-planner/) | Measured packs to 3D carton plan |
+| [Hengliyuan Container Loading Calculator](https://github.com/briton2008/hengliyuan-container-loading-calculator) | [Live App](https://briton2008.github.io/hengliyuan-container-loading-calculator/) | 3D container & pallet load planner |
+
+## Run Locally
+
+Requires Node.js 22.12+ and npm:
 
 ```sh
 npm ci --ignore-scripts
@@ -36,9 +49,7 @@ npm run check:release
 npm run dev
 ```
 
-Production: `npm run build`, then `npm run preview`. Deploy `dist/` to static hosting. GitHub Pages uses `.github/workflows/pages.yml`; project subdirectories need no rewrite rule. This distribution is interactive client code, not the company website's SEO prerenderer.
-
-## Check the browser workflow
+Build and run full browser verification against a simulated GitHub Pages subdirectory:
 
 ```sh
 npm run build
@@ -46,18 +57,12 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-This checks a real browser against a simulated Pages subdirectory, including a complete tool workflow, mobile layouts, clipboard and the tool’s supported export workflow. Example records are synthetic and written to temporary folders.
+## Data Privacy & Limits
 
-## Data and limits
+Indicative EXW references dated 2026-10-24, not a binding quotation or approved recipe. Freight, duties, retail filling/packaging, and taxes are excluded.
 
-Indicative EXW references, not a quotation or approved recipe. Retail filling and retail packaging, freight, insurance, duties and taxes are excluded. Sensory validation is required.
+All worksheet inputs remain in memory inside the current browser tab (cross-tool handoffs use tab-local `sessionStorage` only; zero server database, analytics, or silent uploads). Export JSON, CSV, or A4 PDF before closing.
 
-All worksheet inputs stay in memory in the current tab. Refreshing clears them. No database, localStorage, analytics, API key, remote calculation or customer-submission endpoint is included. Company/contact links open separately and do not attach inputs. The sole automatic external request fetches the fixed USD/CNY pair from https://api.frankfurter.dev/ with no formula, credentials or referrer; provider availability is not guaranteed. Enter your own positive rate or continue in CNY if unavailable. Prices are confirmed references dated 2026-10-24, not live supplier prices. The two process choices each cost CNY 5/kg; extraction is already included; 25 kg cartons cost CNY 5.50, rounded up. Copy the estimate or save the company-template review PDF before closing.
+## License & Trademarks
 
-Sweetness ranges are references, not Hengliyuan batch measurements. RA98 and RM95 require a customer-selected value within the displayed range; no midpoint is assumed.
-
-## Reuse and contribute
-
-MIT code; original third-party terms in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Company identifiers and PDF branding are separately reserved: see [TRADEMARKS.md](TRADEMARKS.md). Forks should replace the identity before redistribution. See [CONTRIBUTING.md](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md) and [security policy](.github/SECURITY.md).
-
-This repository contains this tool only. Other Hengliyuan tools have independent repositories, demos and releases.
+Code is licensed under [MIT](LICENSE); third-party notices are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Company branding and PDF headers remain reserved under [TRADEMARKS.md](TRADEMARKS.md). See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY](.github/SECURITY.md).

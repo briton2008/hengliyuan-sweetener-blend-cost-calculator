@@ -28,11 +28,12 @@ export function toolsSchema(isCalculator) {
   const url = "https://heng-li-yuan.com" + path;
   return {
     "@context": "https://schema.org",
-    "@type": isCalculator ? "WebApplication" : "CollectionPage",
+    "@type": isCalculator ? ["WebApplication", "SoftwareSourceCode"] : "CollectionPage",
     name: isCalculator ? toolTitle : "Sweetener tools",
     url, inLanguage: "en",
     description: isCalculator ? toolDescription : "Practical sweetener calculation tools from Hengliyuan.",
     ...(isCalculator ? {
+      codeRepository: "https://github.com/briton2008/hengliyuan-sweetener-blend-cost-calculator",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Any",
       browserRequirements: "JavaScript enabled",

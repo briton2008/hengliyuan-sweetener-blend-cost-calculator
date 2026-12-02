@@ -1,13 +1,26 @@
 {
   "repo": "hengliyuan-sweetener-blend-cost-calculator",
   "title": "Hengliyuan Sweetener Blend Cost Calculator",
-  "component": "sweetener-blend-cost",
+  "short": "Sweetener blend cost & sweetness planner",
   "slug": "sweetener-blend-cost-calculator",
-  "description": "Estimate blend cost, loss, bulk cartons, editable USD comparison and reference sweetness without uploading a formula.",
+  "component": "sweetener-blend-cost",
+  "version": "2.0.0",
+  "description": "Estimate sweetener blend cost per kg, batch totals with process loss and 25 kg cartons, multi-currency USD/EUR/GBP comparison, A/B formula pin compare, and target sweetness solver — 100% client-side.",
   "features": [
-    "Editable ingredient rows, dated CNY EXW reference prices, proportional loss and process choice.",
-    "Round-up 25 kg bulk cartons, CNY/USD comparison and a customer-editable exchange rate.",
-    "Customer-selected sweetness values within published ranges, custom ingredients and a copyable estimate."
+    "Editable ingredient matrix with dated 2026-10-24 CNY EXW references, Inulin & Resistant Dextrin carriers, and custom rows.",
+    "Target-sweetness solver (high-potency + carrier balance), A/B formula comparison, tiered batch quotes (100/500/1000/5000 kg), and stacked cost breakdown.",
+    "JSON/CSV save & reload, downstream handoff to Sugar Reduction Replacement & US Nutrition Label, plus A4 company PDF worksheet."
   ],
-  "limit": "Indicative EXW references, not a quotation or approved recipe. Retail filling and retail packaging, freight, insurance, duties and taxes are excluded. Sensory validation is required."
+  "limit": "Indicative EXW references dated 2026-10-24, not a binding quotation or approved recipe. Freight, duties, retail filling/packaging, and taxes are excluded.",
+  "topics": [
+    "sweeteners",
+    "monk-fruit",
+    "stevia",
+    "formulation",
+    "cost-calculator",
+    "react",
+    "vite",
+    "pwa",
+    "open-source"
+  ]
 }

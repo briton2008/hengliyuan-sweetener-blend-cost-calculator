@@ -1,11 +1,12 @@
-# Hengliyuan Sweetener Blend Cost Calculator v0.1.0
+# Hengliyuan Sweetener Blend Cost Calculator v2.0.0
 
-Estimate blend cost, loss, bulk cartons, editable USD comparison and reference sweetness without uploading a formula.
+Major v2.0 release aligning the standalone open-source distribution with the Hengliyuan v2.0 web suite.
 
-- Editable ingredient rows, dated CNY EXW reference prices, proportional loss and process choice.
-- Round-up 25 kg bulk cartons, CNY/USD comparison and a customer-editable exchange rate.
-- Customer-selected sweetness values within published ranges, custom ingredients and a copyable estimate.
+## Highlights
 
-Indicative EXW references, not a quotation or approved recipe. Retail filling and retail packaging, freight, insurance, duties and taxes are excluded. Sensory validation is required.
-
-Customer inputs remain local. See README.md for privacy, data sources and third-party notices. MIT code; company branding is reserved separately.
+- Editable ingredient matrix with dated 2026-10-24 CNY EXW references, Inulin & Resistant Dextrin carriers, and custom rows.
+- Target-sweetness solver (high-potency + carrier balance), A/B formula comparison, tiered batch quotes (100/500/1000/5000 kg), and stacked cost breakdown.
+- JSON/CSV save & reload, downstream handoff to Sugar Reduction Replacement & US Nutrition Label, plus A4 company PDF worksheet.
+- Unified Hengliyuan v2.0 design system, mobile sticky result summary bar, JSON/CSV local project persistence, and cross-tool workflow handoffs.
+- Upgraded standalone shell with 7-tool suite switcher, EN / 中文 toggle, interactive inquiry summary dialog, and offline PWA support (`manifest.webmanifest` + `sw.js`).
+- Verified locally with unit tests, release security/provenance gate, production Vite build, and headless Chromium QA across desktop (1440px) and mobile (390px).

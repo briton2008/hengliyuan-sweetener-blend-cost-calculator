@@ -103,7 +103,8 @@ test("content length, useful FAQ and application schema stay inside the brief", 
   assert.ok(words>=300&&words<=500, `Explanation has ${words} words`);
   assert.ok(faqs.length>=5&&faqs.length<=8);
   const schema=toolsSchema(true);
-  assert.equal(schema["@type"],"WebApplication");
+  assert.deepEqual(schema["@type"],["WebApplication","SoftwareSourceCode"]);
+  assert.equal(schema.codeRepository,"https://github.com/briton2008/hengliyuan-sweetener-blend-cost-calculator");
   assert.equal(schema.url,"https://heng-li-yuan.com/tools/sweetener-blend-cost-calculator/");
   assert.ok(!("aggregateRating" in schema));
   assert.ok(!("review" in schema));

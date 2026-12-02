@@ -17,6 +17,8 @@ export const ingredients = [
   { id: "sorbitol", name: "Sorbitol", grade: "Bulk sweetener" },
   { id: "sucralose", name: "Sucralose", grade: "High-intensity sweetener" },
   { id: "maltodextrin", name: "Maltodextrin", grade: "Low DE", carrier: true },
+  { id: "inulin", name: "Inulin", grade: "Chicory fiber", carrier: true },
+  { id: "resistant-dextrin", name: "Resistant dextrin", grade: "Soluble fiber", carrier: true },
   { id: "silicon-dioxide", name: "Silicon dioxide", grade: "Anti-caking", carrier: true },
   { id: "other-carrier", name: "Other carrier / excipient", grade: "Customer-entered", carrier: true, custom: true },
 ];
@@ -24,7 +26,7 @@ export const rowLimit = 15;
 export const ingredientGroups = [
   { label: "Bulk sweeteners", ids: ["erythritol", "allulose", "xylitol", "maltitol", "sorbitol"] },
   { label: "High-intensity sweeteners", ids: ["monk-v25", "monk-v50", "stevia-ra98", "stevia-rm95", "sucralose"] },
-  { label: "Carriers and excipients", ids: ["maltodextrin", "silicon-dioxide", "other-carrier"] },
+  { label: "Carriers and excipients", ids: ["maltodextrin", "inulin", "resistant-dextrin", "silicon-dioxide", "other-carrier"] },
 ];
 export const ingredientForRow = row => row.ingredientId === "custom"
   ? { id: "custom", name: row.name ?? "", grade: "Customer-entered", custom: true }
@@ -116,6 +118,8 @@ export const sweetnessReferences = {
   sorbitol: { min: 0.6, max: 0.6, source: "Cargill Sorbidex Sorbitol", url: "https://www.cargill.com/food-bev/ap/sorbidex-sorbitol" },
   sucralose: { min: 600, max: 600, source: "FDA sweetener comparison", url: "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food" },
   maltodextrin: { min: 0, max: 0, source: "USP maltodextrin; zero-factor estimate", url: "https://doi.usp.org/USPNF/USPNF_M47125_04_01.html" },
+  inulin: { min: 0, max: 0, source: "Zero-factor carrier estimate — soluble chicory fiber" },
+  "resistant-dextrin": { min: 0, max: 0, source: "Zero-factor carrier estimate — soluble corn fiber" },
   "silicon-dioxide": { min: 0, max: 0, source: "Zero-factor estimate — no sweetness contribution" },
 };
 export const defaultSweetnessFactors = () => Object.fromEntries(Object.entries(sweetnessReferences).map(([id, data]) => [id, data.min === data.max ? String(data.min) : ""]));
@@ -172,4 +176,97 @@ export function formatBlendSummary(result, { exchangeRate, sweetness, factors = 
     translate('Not a recommended formulation. Validate taste and application performance separately.'),
     'https://heng-li-yuan.com' + path,
   ].join('\n');
+}
+
+export const BLEND_PRESETS = [
+  {
+    id: "1to1-monk-erythritol",
+    label: "1:1 Monk Fruit V25 + Erythritol",
+    labelZh: "1:1 罗汉果V25 + 赤藓糖醇",
+    labelJa: "1:1 羅漢果V25 + エリスリトール",
+    batch: "1000",
+    loss: "1",
+    processId: "high-speed",
+    rows: [
+      { ingredientId: "erythritol", percent: "99.7", price: "11", name: "", factor: "", noSweetness: false },
+      { ingredientId: "monk-v25", percent: "0.3", price: "1030", name: "", factor: "", noSweetness: false },
+    ],
+  },
+  {
+    id: "erythritol-free-allulose-v50",
+    label: "Erythritol-Free Allulose + V50 (1:1)",
+    labelZh: "无赤藓糖醇 · 阿洛酮糖 + 罗汉果V50 (1:1)",
+    labelJa: "エリスリトール不使用・アルロース + V50",
+    batch: "500",
+    loss: "1",
+    processId: "fluid-bed",
+    rows: [
+      { ingredientId: "allulose", percent: "99.85", price: "18", name: "", factor: "", noSweetness: false },
+      { ingredientId: "monk-v50", percent: "0.15", price: "2000", name: "", factor: "", noSweetness: false },
+    ],
+  },
+  {
+    id: "beverage-stevia-monk",
+    label: "Beverage High-Intensity (RA98 + V50)",
+    labelZh: "饮料高倍复配（甜菊RA98 + 罗汉果V50）",
+    labelJa: "飲料用高甘味（RA98 + 羅漢果V50）",
+    batch: "300",
+    loss: "1",
+    processId: "high-speed",
+    rows: [
+      { ingredientId: "monk-v50", percent: "40", price: "2000", name: "", factor: "", noSweetness: false },
+      { ingredientId: "stevia-ra98", percent: "60", price: "340", name: "", factor: "", noSweetness: false },
+    ],
+    factors: { "stevia-ra98": "275" },
+  },
+];
+
+export function solveTargetSweetness(bulkFactorInput, highFactorInput, targetInput) {
+  const bulkFactor = numeric(bulkFactorInput);
+  const highFactor = numeric(highFactorInput);
+  const target = numeric(targetInput);
+  if (![bulkFactor, highFactor, target].every(Number.isFinite) || bulkFactor < 0 || highFactor < 0 || target < 0) {
+    return { valid: false, reason: "Enter valid non-negative sweetness factors and target." };
+  }
+  if (Math.abs(highFactor - bulkFactor) < 1e-9) {
+    return { valid: false, reason: "The two ingredients have identical sweetness factors." };
+  }
+  const low = Math.min(bulkFactor, highFactor), high = Math.max(bulkFactor, highFactor);
+  if (target < low - 1e-9 || target > high + 1e-9) {
+    return { valid: false, reason: `Target sweetness must be between ${low}× and ${high}× sucrose.` };
+  }
+  const bulkShare = ((highFactor - target) / (highFactor - bulkFactor)) * 100;
+  const bulkPercent = Number(Math.max(0, Math.min(100, bulkShare)).toFixed(4));
+  const highPercent = Number((100 - bulkPercent).toFixed(4));
+  return { valid: true, bulkPercent, highPercent };
+}
+
+export function fillRemainingPercent(rows, targetIndex) {
+  if (!Array.isArray(rows) || targetIndex < 0 || targetIndex >= rows.length) return rows;
+  const otherSum = rows.reduce((sum, row, idx) => {
+    if (idx === targetIndex) return sum;
+    const p = numeric(row.percent);
+    return sum + (Number.isFinite(p) && p >= 0 ? p : 0);
+  }, 0);
+  const remaining = Math.max(0, Number((100 - otherSum).toFixed(4)));
+  return rows.map((row, idx) => (idx === targetIndex ? { ...row, percent: String(remaining) } : row));
+}
+
+export function costPerSucroseEquivalentKg(packedCostPerKg, sweetnessFactor) {
+  const cost = numeric(packedCostPerKg), factor = numeric(sweetnessFactor);
+  if (!Number.isFinite(cost) || !Number.isFinite(factor) || factor <= 0) return null;
+  return cost / factor;
+}
+
+export function tieredBatchSummary(rows, lossInput, processId, tiers = [300, 1000, 5000]) {
+  return tiers.map((batchKg) => {
+    const res = calculateBlend(rows, batchKg, lossInput, processId);
+    return {
+      batchKg,
+      ready: res.ready,
+      cartonCount: res.ready ? res.cartonCount : null,
+      packedCostPerKg: res.ready ? res.packedCostPerKg : null,
+      packedBatchTotal: res.ready ? res.packedBatchTotal : null,
+    };
+  });
 }
